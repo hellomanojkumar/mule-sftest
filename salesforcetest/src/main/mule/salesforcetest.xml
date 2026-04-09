@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:esri="http://www.mulesoft.org/schema/mule/esri" xmlns:os="http://www.mulesoft.org/schema/mule/os"
+	xmlns:marketo="http://www.mulesoft.org/schema/mule/marketo"
+	xmlns:sap="http://www.mulesoft.org/schema/mule/sap" xmlns:oauth="http://www.mulesoft.org/schema/mule/oauth" xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway" xmlns:tls="http://www.mulesoft.org/schema/mule/tls" xmlns:sdc="http://www.mulesoft.org/schema/mule/sdc" xmlns:salesforce-analytics="http://www.mulesoft.org/schema/mule/salesforce-analytics" xmlns:salesforce-pub-sub="http://www.mulesoft.org/schema/mule/salesforce-pub-sub" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/salesforce-pub-sub http://www.mulesoft.org/schema/mule/salesforce-pub-sub/current/mule-salesforce-pub-sub.xsd
+http://www.mulesoft.org/schema/mule/salesforce-analytics http://www.mulesoft.org/schema/mule/salesforce-analytics/current/mule-salesforce-analytics.xsd
+http://www.mulesoft.org/schema/mule/sdc http://www.mulesoft.org/schema/mule/sdc/current/mule-sdc.xsd
+http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd
+http://www.mulesoft.org/schema/mule/oauth http://www.mulesoft.org/schema/mule/oauth/current/mule-oauth.xsd
+http://www.mulesoft.org/schema/mule/sap http://www.mulesoft.org/schema/mule/sap/current/mule-sap.xsd
+http://www.mulesoft.org/schema/mule/marketo http://www.mulesoft.org/schema/mule/marketo/current/mule-marketo.xsd
+http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd
+http://www.mulesoft.org/schema/mule/esri http://www.mulesoft.org/schema/mule/esri/current/mule-esri.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="e751eb29-1d4b-4021-ab2b-5aff056b74f4" >
+		<http:listener-connection host="0.0.0.0" port="8081">
+		</http:listener-connection>
+	</http:listener-config>
+	<salesforce:sfdc-config name="Salesforce_Config" doc:name="Salesforce Config" doc:id="a037de2c-00f3-4d77-a279-d26b0033e48d" >
+		<salesforce:jwt-connection consumerKey="3MVG9VMBZCsTL9hl9IhFKXmbXro5oBvXbNSOVkEPS1F3SxlfaXlB912U0qmAntp3Ty9td.ELwNnj1gllTJ4rk" keyStore="00DNS000003vwWz.jks" storePassword="1234" certificateAlias="newjwt" principal="ritik12@salesforce.sandbox" />
+	</salesforce:sfdc-config>
+	<salesforce:sfdc-config name="Salesforce_Config1" doc:name="Salesforce Config" doc:id="16ba055d-ceaf-4f6c-93dc-46cd0ea2e02f" >
+		<salesforce:jwt-connection consumerKey="3MVG95nWQGdmAiErpfSak.KmQKcvArqGfe3O807g_UssFE2fJjiqhyWdi69W8QV0WL9RhV75MwmfAz2xR9rSp" keyStore="00DHr0000098G39.jks" storePassword="1234" certificateAlias="myjwt" principal="rjalal@sandbox.com" />
+	</salesforce:sfdc-config>
+	<salesforce:sfdc-config name="Salesforce_Config-oauth2.0" doc:name="Salesforce Config" doc:id="4aa6bdeb-619b-4580-848f-2c72f9c8db4d" >
+		<salesforce:config-with-oauth-connection >
+			<salesforce:oauth-authorization-code consumerKey="3MVG9VMBZCsTL9hl9IhFKXmbXrsqsJGa458WQwMroi56Mam0X0_HAnTF03.YJN7lwqlCF4vPr0xsCJx8BI6Mx" consumerSecret="00C57E9142ABD12F7CAD071D5D704EBDCF4B05F68F71AD9B944119B12324BEFE" resourceOwnerId="ritik12@salesforce.sandbox"/>
+			<salesforce:oauth-callback-config listenerConfig="HTTP_Listener_config" callbackPath="/callback" authorizePath="/authorize" externalCallbackUrl="https://sf-test-tfrytk.5sc6y6-1.usa-e2.cloudhub.io/callback" />
+			<salesforce:oauth-store-config objectStore="Object_store" />
+		</salesforce:config-with-oauth-connection>
+	</salesforce:sfdc-config>
+	<configuration-properties doc:name="Configuration properties" doc:id="61f51ea2-0721-44e0-819a-4eb33372d99c" file="config.properties" />
+	<os:object-store name="Object_store" doc:name="Object store" doc:id="266a7521-4a30-4826-915e-6d1da2d77bc9" maxEntries="1" entryTtl="5" entryTtlUnit="MINUTES" expirationInterval="2"/>
+	<salesforce:sfdc-config name="Salesforce_Config-JWT" doc:name="Salesforce Config" doc:id="69053ed0-bf31-40d6-b7b0-63f9597e6a57" >
+		<salesforce:jwt-connection consumerKey="3MVG9VMBZCsTL9hl9IhFKXmbXro5oBvXbNSOVkEPS1F3SxlfaXlB912U0qmAntp3Ty9td.ELwNnj1gllTJ4rk" keyStore="00DNS000003vwWz.jks" storePassword="1234" certificateAlias="newjwt" principal="ritik12@salesforce.sandbox"/>
+	</salesforce:sfdc-config>
+	<salesforce:sfdc-config name="client-Salesforce_Config2" doc:name="Salesforce Config" doc:id="afa3a532-d888-451c-b7cd-f91cb50f2467" >
+		<salesforce:oauth-client-credentials-connection >
+			<salesforce:oauth-client-credentials clientId="3MVG9VMBZCsTL9hl9IhFKXmbXrsqsJGa458WQwMroi56Mam0X0_HAnTF03.YJN7lwqlCF4vPr0xsCJx8BI6Mx" clientSecret="00C57E9142ABD12F7CAD071D5D704EBDCF4B05F68F71AD9B944119B12324BEFE" tokenUrl="https://dns000003vwwz2ai-dev-ed.develop.my.salesforce.com/services/oauth2/token" />
+		</salesforce:oauth-client-credentials-connection>
+	</salesforce:sfdc-config>
+	<flow name="salesforcetestFlow" doc:id="9b4dca75-bd55-484c-b5bf-967da04ba91b" >
+		<http:listener doc:name="Listener" doc:id="eba8c7a5-7c69-4f28-8c53-814a57184730" config-ref="HTTP_Listener_config" path="/sf"/>
+		<salesforce:query doc:name="Query" doc:id="0f512950-c456-46a8-b4be-41893b8e5124" config-ref="client-Salesforce_Config2">
+			<salesforce:salesforce-query ><![CDATA[SELECT Id, Name FROM Account LIMIT 3
+]]></salesforce:salesforce-query>
+		</salesforce:query>
+		<ee:transform doc:name="Transform Message" doc:id="66461f36-5bc1-4807-93b7-9f3f260b7b4c" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="c04cba48-d0a3-492e-866b-15fcd04a8a3b" message="#[payload]"/>
+	</flow>
+</mule>
